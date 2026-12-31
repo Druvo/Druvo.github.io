@@ -73,3 +73,33 @@ function updateDurations(now = new Date()) {
   });
 }
 updateDurations();
+
+// Career chart details: hover or focus a bar to see the role, click it to go to its projects.
+const peek = document.querySelector('.job-peek');
+const lanes = [...document.querySelectorAll('.lanes a[data-from]')];
+function showJob(lane) {
+  const job = document.querySelector(lane.hash);
+  const [role, ...rest] = [...job.querySelectorAll('.who p')].map(p => p.textContent);
+  const make = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
+  const list = document.createElement('ul');
+  job.querySelectorAll('.project h4').forEach(h => list.append(make('li', h.firstChild.textContent.trim())));
+  peek.replaceChildren(make('strong', job.querySelector('h3').textContent), make('p', [role, ...rest].join(' · ')), list);
+  peek.className = `job-peek ${lane.hash.slice(1)}`;
+  peek.hidden = false;
+  lanes.forEach(a => a.classList.toggle('picked', a === lane));
+}
+lanes.forEach(lane => {
+  lane.classList.toggle('ongoing', !lane.dataset.to);
+  lane.addEventListener('pointerenter', () => showJob(lane));
+  lane.addEventListener('focus', () => showJob(lane));
+  lane.addEventListener('click', () => {
+    showJob(lane);
+    filter(null); // a skill filter may be hiding this employer
+    const job = document.querySelector(lane.hash);
+    job.classList.remove('flash');
+    void job.offsetWidth; // restart the highlight
+    job.classList.add('flash');
+  });
+});
+const present = lanes.find(a => !a.dataset.to) || lanes.at(-1);
+if (present) showJob(present);

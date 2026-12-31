@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StillOpen case study, Zahid Hasan</title>
+<meta name="description" content="How StillOpen, an open-source self-hosted job search, finds openings, checks they are still open and keeps tailored CVs honest.">
+<link rel="icon" href="img/logo.png" type="image/png">
+<link rel="canonical" href="https://druvo.github.io/stillopen.html">
+<meta property="og:title" content="StillOpen: a job search you can host yourself">
+<meta property="og:description" content="How it finds openings, checks they are still open and keeps tailored CVs honest.">
+<meta property="og:image" content="https://raw.githubusercontent.com/Druvo/stillopen/main/docs/images/dashboard.png">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/trace.css?v=6"></head><body>
+<div class="bar"><div class="wrap"><a class="brand" href="./">Zahid Hasan</a><nav><a href="./#projects">All projects</a><a class="main" href="mailto:zhdruvo@gmail.com">Email me</a></nav></div></div>
+<header class="case-head"><div class="wrap case">
+<h1>StillOpen: never apply to a dead job again</h1>
+<p class="lead">An open-source job search you host yourself. Django, PostgreSQL, MCP, Apache-2.0.</p>
+<p class="actions"><a class="main" href="https://stillopen.rnd.place">Try it</a><a href="https://github.com/Druvo/stillopen">Source code</a></p>
+</div></header>
+<main class="wrap case">
+<h2>The problem</h2>
+<p>Job hunting means visiting job sites one by one, applying to postings that have already closed, and rewriting a CV for each role. AI tools can do the rewriting, but they can also add things you never did.</p>
+<figure><img src="https://raw.githubusercontent.com/Druvo/stillopen/main/docs/images/dashboard.png" alt="StillOpen dashboard with each job's fit and whether it is still open" loading="lazy"><figcaption>Every job, best match first, marked open or closed. The pictures use invented demo data.</figcaption></figure>
+<h2>What it does</h2>
+<ul>
+<li>Searches about 100 built-in sources: public company hiring boards and remote-job feeds, with no setup and no AI key.</li>
+<li>Checks whether postings are still open, and flags ones that keep reappearing under new links.</li>
+<li>Tailors a CV, then checks every claim against your own material.</li>
+<li>Tracks applications, interviews and offers. It never submits an application for you.</li>
+</ul>
+<h2>Design decisions</h2>
+<ul>
+<li><strong>Do not wait for the slowest site.</strong> Sources are read 16 at a time. After 15 seconds the first results are shown, and the rest are added until a 60-second deadline. Each source is read at most once every 6 hours, however many people search.</li>
+<li><strong>Respect the sources.</strong> It uses documented, open endpoints. LinkedIn, Indeed and Glassdoor are never scraped.</li>
+<li><strong>Lock what cannot be verified.</strong> A claim the AI added that is not in your material is flagged, and the CV cannot be downloaded until you approve it.</li>
+<li><strong>Bring your own AI, or none.</strong> A free keyword match works without a key.</li>
+<li><strong>Limit what an assistant can do.</strong> Over MCP, a token can be read-only, never deletes anything and never applies or sends a message for you.</li>
+</ul>
+<figure><img src="https://raw.githubusercontent.com/Druvo/stillopen/main/docs/images/cv-fact-check.png" alt="A tailored CV with a flagged claim that must be approved before download" loading="lazy"><figcaption>A flagged claim blocks the download until you approve it.</figcaption></figure>
+<h2>Performance</h2>
+<p>The dashboard used to run one database query per job. Now the number of queries does not grow with the number of jobs: 45 for the dashboard, measured on the repository's demo data.</p>
+<h2>Current limits</h2>
+<ul>
+<li>The deepest reading of a job and AI-tailored CVs need your own AI key or a local model.</li>
+<li>The "still open" check is a best effort from what a page says, and shows "Unclear" when it cannot tell.</li>
+<li>The interface is English only, and there is no native mobile app.</li>
+</ul>
+</main>
+<footer><div class="wrap"><h2>Questions about how it works?</h2><p><a href="mailto:zhdruvo@gmail.com">zhdruvo@gmail.com</a></p><p class="social"><a href="./">Back to portfolio</a><a href="https://github.com/Druvo/stillopen">StillOpen on GitHub</a></p></div></footer>
+</body></html>

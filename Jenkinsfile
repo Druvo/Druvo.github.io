@@ -16,7 +16,7 @@ pipeline {
             steps {
                 sshagent(['corex-ssh']) {
                     bat """
-                        git archive --format=tar HEAD index.html data.json Zahid_resume.pdf css js img | ssh -o StrictHostKeyChecking=no %REMOTE_USER%@%REMOTE_HOST% "set -e; d=\$(mktemp -d); tar xf - -C \$d; test -s \$d/index.html; sudo tar czf /tmp/resume-backup-%BUILD_ID%.tar.gz -C /var/www resume; sudo chown -R www-data:www-data \$d; sudo chmod 755 \$d; sudo mv /var/www/resume \$d.old; sudo mv \$d /var/www/resume; sudo rm -rf \$d.old"
+                        git archive --format=tar HEAD index.html stillopen.html data.json Zahid_resume.pdf css js img | ssh -o StrictHostKeyChecking=no %REMOTE_USER%@%REMOTE_HOST% "set -e; d=\$(mktemp -d); tar xf - -C \$d; test -s \$d/index.html; sudo tar czf /tmp/resume-backup-%BUILD_ID%.tar.gz -C /var/www resume; sudo chown -R www-data:www-data \$d; sudo chmod 755 \$d; sudo mv /var/www/resume \$d.old; sudo mv \$d /var/www/resume; sudo rm -rf \$d.old"
                     """
                 }
             }
