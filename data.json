@@ -1,0 +1,357 @@
+{
+ "jobs": [
+  {
+   "id": "bjit",
+   "short": "BJIT",
+   "heading": "BJIT Limited",
+   "company": "BJIT Limited",
+   "from": "2023-01",
+   "to": "",
+   "roles": [
+    {
+     "title": "Software Engineer",
+     "from": "2023-01",
+     "to": "2023-07"
+    },
+    {
+     "title": "Senior Software Engineer",
+     "from": "2023-07",
+     "to": ""
+    }
+   ],
+   "note": "ASP.NET Core backends for enterprise clients.",
+   "projects": [
+    {
+     "title": "Enterprise backend platform",
+     "live": false,
+     "tech": [
+      "C#",
+      "ASP.NET Core",
+      "MS SQL Server",
+      "SSIS"
+     ],
+     "text": "Since 2025. I develop the backend API, design the database schemas and SSIS data pipelines, and clarify requirements with the client, in a team of five.",
+     "techLine": "C#, ASP.NET Core Web API, MS SQL Server, SSIS"
+    },
+    {
+     "title": "Meter reading application and admin panel",
+     "live": false,
+     "tech": [
+      "C#",
+      "ASP.NET Core",
+      "Microservices",
+      "Ocelot API Gateway",
+      "Serilog",
+      "Minio",
+      "SignalR",
+      "Entity Framework Core",
+      "JWT"
+     ],
+     "text": "2024 to 2025. I led backend API development, oversaw the REST services and clarified requirements with the client.",
+     "techLine": "C#, ASP.NET Core, Microservices, Ocelot API Gateway, Serilog, Minio, SignalR, Entity Framework Core, JWT"
+    }
+   ]
+  },
+  {
+   "id": "transcom",
+   "short": "Transcom",
+   "heading": "Transcom Electronics",
+   "company": "Transcom Electronics Limited",
+   "from": "2021-05",
+   "to": "2023-01",
+   "roles": [
+    {
+     "title": "Software Programmer",
+     "from": "2021-05",
+     "to": "2023-01"
+    }
+   ],
+   "note": "APIs between the company ERP and its online shop.",
+   "projects": [
+    {
+     "title": "Employee attendance and sales tracking portal",
+     "live": false,
+     "tech": [
+      "C#",
+      "ASP.NET MVC",
+      "MS SQL Server"
+     ],
+     "text": "Built on my own, front to back, to track attendance and sales reports.",
+     "techLine": "C#, ASP.NET MVC, MS SQL Server"
+    },
+    {
+     "title": "ERP API for e-commerce",
+     "live": false,
+     "tech": [
+      "C#",
+      "ASP.NET Web API",
+      "MS SQL Server"
+     ],
+     "text": "Led the API layer that connects the ERP system to the e-commerce platform.",
+     "techLine": "C#, ASP.NET Web API, MS SQL Server"
+    },
+    {
+     "title": "Transcom Digital online store",
+     "live": true,
+     "tech": [
+      "C#",
+      "nopCommerce",
+      "ASP.NET",
+      "MS SQL Server"
+     ],
+     "text": "Worked on the backend API and database integration.",
+     "techLine": "C#, nopCommerce, ASP.NET, MS SQL Server",
+     "link": {
+      "url": "https://transcomdigital.com/",
+      "label": "Visit transcomdigital.com"
+     },
+     "shot": "img/portfolio/TranscomDigitalEcom.jpg"
+    },
+    {
+     "title": "ERP data synchronizer",
+     "live": false,
+     "tech": [
+      "C#",
+      "Windows Services",
+      "MS SQL Server",
+      "WCF"
+     ],
+     "text": "A Windows service that keeps orders, stock and prices in step for Transcom.",
+     "techLine": "C#, Windows Services, MS SQL Server, WCF",
+     "shot": "img/portfolio/ERPsync2.jpg"
+    }
+   ]
+  },
+  {
+   "id": "ektai",
+   "short": "Ektai",
+   "heading": "Ektai Limited",
+   "company": "Ektai Limited",
+   "from": "2020-10",
+   "to": "2021-01",
+   "roles": [
+    {
+     "title": "Programmer",
+     "from": "2020-10",
+     "to": "2021-01"
+    }
+   ],
+   "note": "Custom work on an open-source office suite.",
+   "projects": [
+    {
+     "title": "OnlyOffice for corporate clients",
+     "live": false,
+     "tech": [
+      "REST APIs",
+      "AWS",
+      "GCP"
+     ],
+     "text": "Wrote REST APIs for existing software, looked after servers, fixed bugs and added features.",
+     "techLine": "REST APIs, AWS, GCP"
+    }
+   ]
+  },
+  {
+   "id": "tiger",
+   "short": "Tiger Park",
+   "heading": "Tiger Park Limited",
+   "company": "Tiger Park Limited",
+   "from": "2018-02",
+   "to": "2020-10",
+   "roles": [
+    {
+     "title": "Software Engineer",
+     "from": "2018-02",
+     "to": "2020-10"
+    }
+   ],
+   "note": "Recharge, visitor management and integration work.",
+   "projects": [
+    {
+     "title": "Global mobile recharge platform",
+     "live": false,
+     "tech": [
+      "C#",
+      "ASP.NET MVC",
+      "MS SQL Server",
+      "REST APIs"
+     ],
+     "text": "A worldwide top-up service with multi-currency payments.",
+     "techLine": "C#, ASP.NET MVC, MS SQL Server, REST APIs",
+     "points": [
+      "23 third-party APIs integrated",
+      "50,000+ transactions a day"
+     ],
+     "shot": "img/portfolio/gtopup.jpg"
+    },
+    {
+     "title": "Visitor management system",
+     "live": false,
+     "tech": [
+      "C#",
+      "WPF",
+      "MS SQL Server",
+      "Django",
+      "PostgreSQL"
+     ],
+     "text": "Desktop app and web portal for visitor check-in, tied into hardware.",
+     "techLine": "C#, WPF, MS SQL Server, Django, PostgreSQL",
+     "points": [
+      "5,000+ daily users",
+      "60% faster than the manual process"
+     ]
+    }
+   ]
+  }
+ ],
+ "alsoBuilt": [
+  {
+   "title": "Government fellowship portal",
+   "live": false,
+   "tech": [
+    "Django",
+    "Python",
+    "PostgreSQL"
+   ],
+   "text": "Government portal for fellowship applications and their review.",
+   "techLine": "Django, Python, PostgreSQL",
+   "points": [
+    "10,000+ applications"
+   ]
+  },
+  {
+   "title": "Online fish marketplace",
+   "live": false,
+   "tech": [
+    "Django",
+    "Python",
+    "MySQL"
+   ],
+   "text": "Online marketplace for fresh fish, with stock, orders and payment.",
+   "techLine": "Django, Python, MySQL"
+  },
+  {
+   "title": "Telecom service integration",
+   "live": false,
+   "tech": [
+    "Django",
+    "REST APIs",
+    "JWT",
+    "PostgreSQL"
+   ],
+   "text": "One API for a mobile operator's balance, top-up and data pack services.",
+   "techLine": "Django, REST APIs, JWT, PostgreSQL"
+  },
+  {
+   "title": "Utility administration system",
+   "live": false,
+   "tech": [
+    "Django",
+    "PostgreSQL",
+    "REST APIs"
+   ],
+   "text": "Staff, asset and report administration.",
+   "techLine": "Django, PostgreSQL, REST APIs"
+  },
+  {
+   "title": "WordPress portfolio",
+   "live": false,
+   "tech": [
+    "WordPress",
+    "PHP",
+    "MySQL",
+    "JavaScript"
+   ],
+   "text": "My first portfolio, on a custom theme.",
+   "techLine": "WordPress, PHP, MySQL, JavaScript",
+   "shot": "img/portfolio/PersonalWPSite.jpg"
+  }
+ ],
+ "skills": [
+  {
+   "group": "Backend",
+   "items": [
+    "C#",
+    "ASP.NET Core",
+    "ASP.NET MVC",
+    "ASP.NET Web API",
+    "Entity Framework Core",
+    "LINQ",
+    "SignalR",
+    "WCF",
+    "Windows Services",
+    "Ocelot API Gateway",
+    "Serilog",
+    "Minio",
+    "Django",
+    "Python",
+    "nopCommerce"
+   ]
+  },
+  {
+   "group": "Design",
+   "items": [
+    "OOP",
+    "SOLID",
+    "Design patterns",
+    "Clean Architecture",
+    "Microservices",
+    "Domain-driven design"
+   ]
+  },
+  {
+   "group": "Data",
+   "items": [
+    "MS SQL Server",
+    "PostgreSQL",
+    "MySQL",
+    "SQLite",
+    "Always Encrypted",
+    "SSIS"
+   ]
+  },
+  {
+   "group": "Security and APIs",
+   "items": [
+    "OAuth2",
+    "JWT",
+    "Identity Server",
+    "REST APIs",
+    "Swagger"
+   ]
+  },
+  {
+   "group": "Delivery",
+   "items": [
+    "Docker",
+    "Jenkins",
+    "ArgoCD",
+    "SonarQube",
+    "AWS",
+    "GCP",
+    "Azure"
+   ]
+  },
+  {
+   "group": "Front end",
+   "items": [
+    "JavaScript",
+    "jQuery",
+    "Bootstrap",
+    "WPF",
+    "Blazor"
+   ]
+  },
+  {
+   "group": "Tools",
+   "items": [
+    "Visual Studio",
+    "VS Code",
+    "Postman",
+    "Git",
+    "MySQL Workbench",
+    "SSMS"
+   ]
+  }
+ ]
+}

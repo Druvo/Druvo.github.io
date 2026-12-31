@@ -1,0 +1,33 @@
+name: Nightly rebuild
+on:
+  schedule:
+    - cron: '17 19 * * *'   # 01:17 in Dhaka
+  push:
+    branches: [master]
+    paths: [data.json, template.html, build.py]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: build
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python build.py --fetch
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Commit and publish if anything changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Nightly rebuild"
+          git push
+          # pushes made with the workflow token do not start a Pages build by themselves
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

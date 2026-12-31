@@ -92,3 +92,5 @@ footer>.wrap>p>a{font-size:clamp(1.3rem,4vw,2.2rem);font-weight:600}
  .skills{gap:8px}dd{margin-bottom:14px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+.who .dur{margin:2px 0;font-weight:600;color:var(--ink);font-size:.9rem}
+.total{color:#ffb627;font-weight:600;margin-top:-6px}

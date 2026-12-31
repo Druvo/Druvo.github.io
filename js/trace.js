@@ -49,6 +49,27 @@ document.querySelectorAll('[data-stars]').forEach(async el => {
     const res = await fetch(`https://api.github.com/repos/${el.dataset.stars}`);
     if (!res.ok) return;
     const n = (await res.json()).stargazers_count;
-    if (Number.isInteger(n)) el.textContent = `${n} GitHub star${n === 1 ? '' : 's'}`;
+    if (Number.isInteger(n)) el.firstChild.textContent = el.firstChild.textContent.replace(/^\d+/, n);
   } catch { /* keep the written number */ }
 });
+
+// Durations of ongoing roles keep counting between nightly builds. Both end months count.
+function updateDurations(now = new Date()) {
+  const month = v => { if (!v) return now.getFullYear() * 12 + now.getMonth(); const [y, m] = v.split('-').map(Number); return y * 12 + m - 1; };
+  const text = n => {
+    const y = Math.floor(n / 12), m = n % 12, unit = (v, u) => `${v} ${u}${v === 1 ? '' : 's'}`;
+    return [y && unit(y, 'yr'), (m || !y) && unit(m, 'mo')].filter(Boolean).join(' ');
+  };
+  document.querySelectorAll('span[data-from]').forEach(el => {
+    el.textContent = text(month(el.dataset.to) - month(el.dataset.from) + 1);
+  });
+  document.querySelectorAll('[data-ranges]').forEach(el => {
+    const seen = new Set();
+    el.dataset.ranges.split(',').forEach(r => {
+      const [from, to] = r.split(':');
+      for (let i = month(from); i <= month(to); i++) seen.add(i);
+    });
+    el.textContent = text(seen.size);
+  });
+}
+updateDurations();

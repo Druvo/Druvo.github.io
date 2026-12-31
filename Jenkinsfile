@@ -1,56 +1,35 @@
+// Copies the published site to the home server. The folder is replaced, so removed files disappear there too.
 pipeline {
     agent any
-    
+
     environment {
         REMOTE_HOST = '192.168.0.50'
         REMOTE_USER = 'druvo'
-        REMOTE_PATH = '/var/www/resume'
     }
-    
+
     stages {
         stage('Checkout') {
-            steps {
-                checkout scm
-            }
+            steps { checkout scm }
         }
-        
-        stage('Backup on Corex') {
-            steps {
-                sshagent(['corex-ssh']) {
-                    bat """
-                        ssh -o StrictHostKeyChecking=no %REMOTE_USER%@%REMOTE_HOST% "sudo tar czf /tmp/resume-backup-%BUILD_ID%.tar.gz -C /var/www resume 2>/dev/null || true"
-                    """
-                }
-            }
-        }
-        
+
         stage('Deploy to Corex') {
             steps {
                 sshagent(['corex-ssh']) {
                     bat """
-                        ssh -o StrictHostKeyChecking=no %REMOTE_USER%@%REMOTE_HOST% "sudo mkdir -p %REMOTE_PATH%"
-                        scp -o StrictHostKeyChecking=no -r *.html *.css *.js %REMOTE_USER%@%REMOTE_HOST%:/tmp/resume-deploy/
-                        scp -o StrictHostKeyChecking=no -r css js img fonts vendors scss %REMOTE_USER%@%REMOTE_HOST%:/tmp/resume-deploy/ 2>nul || true
-                        ssh -o StrictHostKeyChecking=no %REMOTE_USER%@%REMOTE_HOST% "sudo cp -r /tmp/resume-deploy/* %REMOTE_PATH%/ && sudo chown -R www-data:www-data %REMOTE_PATH% && rm -rf /tmp/resume-deploy"
+                        git archive --format=tar HEAD index.html data.json Zahid_resume.pdf css js img | ssh -o StrictHostKeyChecking=no %REMOTE_USER%@%REMOTE_HOST% "set -e; d=\$(mktemp -d); tar xf - -C \$d; test -s \$d/index.html; sudo tar czf /tmp/resume-backup-%BUILD_ID%.tar.gz -C /var/www resume; sudo chown -R www-data:www-data \$d; sudo chmod 755 \$d; sudo mv /var/www/resume \$d.old; sudo mv \$d /var/www/resume; sudo rm -rf \$d.old"
                     """
                 }
             }
         }
-        
+
         stage('Verify') {
             steps {
                 sshagent(['corex-ssh']) {
                     bat """
-                        ssh -o StrictHostKeyChecking=no %REMOTE_USER%@%REMOTE_HOST% "curl -s -o /dev/null -w '%%{http_code}' https://resume.druvium.xyz/"
+                        ssh -o StrictHostKeyChecking=no %REMOTE_USER%@%REMOTE_HOST% "curl -fsS -o /dev/null https://resume.druvium.xyz/"
                     """
                 }
             }
-        }
-    }
-    
-    post {
-        success {
-            echo 'Resume deployed successfully to https://resume.druvium.xyz'
         }
     }
 }
