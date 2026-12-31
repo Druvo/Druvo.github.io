@@ -78,11 +78,11 @@ dd button[aria-pressed=true]{background:#2f50d6;color:#fff}
 footer{background:var(--hero);color:#fff;margin-top:104px;padding:16px 0 56px}
 footer>.wrap>p>a{font-size:clamp(1.3rem,4vw,2.2rem);font-weight:600}
 .social{display:flex;flex-wrap:wrap;gap:8px 20px}
-.filterbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:6;background:var(--ink);color:#fff;border-radius:10px;padding:10px 16px;display:flex;gap:16px;align-items:center;white-space:nowrap}
+.filterbar{position:fixed;left:8px;right:8px;bottom:16px;width:max-content;margin:0 auto;z-index:6;background:var(--ink);color:#fff;border-radius:10px;padding:10px 16px;display:flex;gap:16px;align-items:center;white-space:nowrap;max-width:calc(100vw - 16px);flex-wrap:wrap;justify-content:center}
 .filterbar[hidden]{display:none}
 .filterbar button{font:inherit;cursor:pointer}
 @media(max-width:820px){
- nav a:not(.main){display:none}
+ nav a:not(.main){display:none}nav{gap:12px}
  header{padding-top:32px}
  .hero{grid-template-columns:minmax(0,1fr);gap:24px}.hero img{order:-1;width:150px}
  .lanes .tiger b,.lanes .transcom b{font-size:.72rem;padding:0 3px}
@@ -105,6 +105,38 @@ footer>.wrap>p>a{font-size:clamp(1.3rem,4vw,2.2rem);font-weight:600}
 .case figure{margin:32px 0}.case img{width:100%;height:auto;border:1px solid var(--line);border-radius:12px;display:block}
 .case figcaption{color:var(--soft);font-size:.9rem;margin-top:8px}
 .case-head h1{font-size:clamp(2.4rem,5vw,3.6rem)}
+.theme{font:inherit;cursor:pointer;background:none;color:inherit;border:1px solid #ffffff55;border-radius:8px;padding:6px 12px}
+@media screen{
+[data-theme=dark]{--bg:#0d1224;--tint:#182043;--ink:#e9ecf8;--soft:#aab2d0;--line:#2b3460;color-scheme:dark}
+[data-theme=dark] .links .main,[data-theme=dark] .filterbar{background:#e9ecf8;color:#121a35}
+[data-theme=dark] main>.feature .main{background:#fff;color:#121a35}
+[data-theme=dark] .tiger{--c:#f29be4}[data-theme=dark] .ektai{--c:#4fe0c4}[data-theme=dark] .transcom{--c:#ffc15c}[data-theme=dark] .bjit{--c:#94acff}
+[data-theme=dark] header .tiger,[data-theme=dark] header .ektai,[data-theme=dark] header .transcom,[data-theme=dark] header .bjit{color:#10163a}
+[data-theme=dark] dd button{color:#aebfff;border-color:#3d4c8f}
+[data-theme=dark] dd button[aria-pressed=true]{color:#fff}
+}
+@media print{
+ :root{--bg:#fff;--tint:#fff;--ink:#000;--soft:#333;--line:#bbb;color-scheme:light}
+ @page{margin:14mm}
+ body{font-size:11pt}
+ .bar,.filterbar,.minitrace,.frame,.shot,.actions .main,.links .main,figure,.intro{display:none!important}
+ header,footer,main>.feature,.feature{background:none!important;color:#000!important}
+ header{padding:0}.hero{display:block}.hero img{display:none}
+ .lead,.total,main>.feature .tech{color:#333!important}
+ h1{font-size:22pt}h2{font-size:17pt;margin-top:20px}main h3,main>.feature h3{font-size:13pt}
+ main>.feature,.duo,.libs{display:block}.feature>div,.libs article{padding:6px 0;border:0}
+ a[href^="http"]:not(.project a)::after{content:" (" attr(href) ")";font-weight:400;font-size:9pt;overflow-wrap:anywhere}
+ .span{display:block;padding:10px 0;border-top-width:2px}.who p,.who .dur{display:inline-block;margin:2px 12px 2px 0}
+ .span>.note{margin:4px 0 8px;font-size:11pt}
+ .wrap{max-width:none;padding:0}.who p.dur{margin-right:12px}.hero h1::before{content:"Zahid Hasan";display:block;font-size:14pt}.actions{gap:4px 16px;display:flex}
+ .cards,.also{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .project,.edu li,.case li{break-inside:avoid}.project{padding:10px}
+ h2,h3,h4,.who{break-after:avoid}
+ dd button,dd span{background:none!important;border:0;padding:0 8px 0 0;color:#000!important;text-decoration:none}
+ footer{margin-top:16px;padding:0}footer>.wrap>p{margin:4px 0}footer>.wrap>p>a{font-size:10pt}.social{display:block}.social a{margin-right:10px}
+ .edu{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.edu li{padding:4px 0}
+ .skills{grid-template-columns:110px minmax(0,1fr);gap:4px 10px}dt{padding-top:0}dd{margin:0;gap:2px}dd span,dd button{font-size:10pt}
+}
 @media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;scroll-behavior:auto!important}}
 .who .dur{margin:2px 0;font-weight:600;color:var(--ink);font-size:.9rem}
 .total{color:#ffb627;font-weight:600;margin-top:-6px}

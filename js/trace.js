@@ -19,9 +19,23 @@ function filter(skill) {
     bar.firstElementChild.textContent = `${skill}: ${n} project${n === 1 ? '' : 's'}`;
     document.getElementById('experience').scrollIntoView();
   }
+  // keep the choice in the address, so a filtered view can be shared
+  const url = new URL(location.href);
+  if (skill) { url.searchParams.set('skill', skill); url.hash = ''; }
+  else url.searchParams.delete('skill');
+  history.replaceState(null, '', url);
 }
 buttons.forEach(b => b.onclick = () => filter(b.getAttribute('aria-pressed') === 'true' ? null : b.dataset.skill));
-bar.querySelector('button').onclick = () => filter(null);
+bar.querySelector('.clear').onclick = () => filter(null);
+const copy = bar.querySelector('.copy');
+copy.onclick = async () => {
+  try { await navigator.clipboard.writeText(location.href); copy.textContent = 'Copied'; }
+  catch { copy.textContent = 'Copy it from the address bar'; }
+  setTimeout(() => { copy.textContent = 'Copy link'; }, 2000);
+};
+const asked = new URLSearchParams(location.search).get('skill');
+const match = [...buttons].find(b => b.dataset.skill.toLowerCase() === asked?.toLowerCase());
+if (match) filter(match.dataset.skill);
 
 // Career chart: positions come from data-from / data-to; an empty data-to means "still there".
 function drawTimeline(now = new Date()) {
